@@ -8,7 +8,7 @@ CLIENT_ID = "h9a1xqw3q8if1q9bry84yz8gt5t9jvle"
 CLIENT_SECRET = "BaEXHeLJlvD2MtSu94yzCt26xMpKbuVP"
 
 # ¡OJO! Cambia esto por la URL que te dé Vercel al publicarlo
-VERCEL_URL = "https://tu-proyecto.vercel.app"
+VERCEL_URL = "https://zntk-box.vercel.app"
 REDIRECT_URI = f"{VERCEL_URL}/callback"
 
 # Almacén temporal en memoria para los tokens
