@@ -1,14 +1,15 @@
 from flask import Flask, request, redirect, jsonify
 import requests
+import os
 
 app = Flask(__name__)
 
-# Tus credenciales
-CLIENT_ID = "h9a1xqw3q8if1q9bry84yz8gt5t9jvle"
-CLIENT_SECRET = "BaEXHeLJlvD2MtSu94yzCt26xMpKbuVP"
+# Leemos las credenciales desde el entorno seguro de Vercel
+CLIENT_ID = os.environ.get("CLIENT_ID")
+CLIENT_SECRET = os.environ.get("CLIENT_SECRET")
 
-# ¡OJO! Cambia esto por la URL que te dé Vercel al publicarlo
-VERCEL_URL = "https://zntk-box.vercel.app"
+# URL de publicación en Vercel
+VERCEL_URL = "https://zntk-box.vercel.app" 
 REDIRECT_URI = f"{VERCEL_URL}/callback"
 
 # Almacén temporal en memoria para los tokens
@@ -19,13 +20,13 @@ def index():
     return """
     <html>
       <head>
-        <title>Vincular Kodi</title>
+        <title>Vincular Kodi - ZNTK</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
       </head>
       <body style="font-family: sans-serif; text-align: center; padding: 40px;">
-        <h2>Vincular Box con Kodi</h2>
+        <h2>Vincular ZNTK con Kodi</h2>
         <form action="/login">
-          <p>Introduce el PIN que aparece en tu TV:</p>
+          <p>Introduce el PIN que aparece en Kodi:</p>
           <input type="text" name="pin" required style="font-size: 24px; text-align: center; width: 150px; padding: 10px;"><br><br>
           <button type="submit" style="font-size: 20px; padding: 10px 20px; background: #0061D5; color: white; border: none; border-radius: 5px;">Vincular</button>
         </form>
@@ -60,7 +61,7 @@ def callback():
     
     if resp.status_code == 200:
         db_temporal[pin] = resp.json() # Guardamos los tokens asociados al PIN
-        return "<h2 style='text-align:center; padding:50px; color: green;'>¡Vinculado con éxito!<br>Ya puedes mirar tu TV.</h2>"
+        return "<h2 style='text-align:center; padding:50px; color: green;'>¡ZNTK vinculada con éxito!<br>Ya puedes volver a Kodi.</h2>"
     else:
         return f"Error de Box: {resp.text}", 400
 
