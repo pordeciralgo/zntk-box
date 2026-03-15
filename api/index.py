@@ -73,3 +73,27 @@ def poll():
         tokens = db_temporal.pop(pin) # Los extraemos y borramos de la memoria
         return jsonify({"status": "ok", "tokens": tokens})
     return jsonify({"status": "pending"})
+
+@app.route('/refresh', methods=['POST'])
+def refresh():
+    # Kodi nos enviará el refresh_token
+    data_in = request.get_json()
+    if not data_in or 'refresh_token' not in data_in:
+        return jsonify({"error": "Falta el refresh_token"}), 400
+
+    # Vercel pone las credenciales secretas
+    data_out = {
+        'grant_type': 'refresh_token',
+        'refresh_token': data_in['refresh_token'],
+        'client_id': CLIENT_ID,
+        'client_secret': CLIENT_SECRET
+    }
+    
+    # Vercel habla con Box
+    resp = requests.post("https://api.box.com/oauth2/token", data=data_out)
+    
+    # Vercel le devuelve el resultado a Kodi
+    if resp.status_code == 200:
+        return jsonify(resp.json())
+    else:
+        return jsonify({"error": "Fallo en Box", "details": resp.text}), resp.status_code
